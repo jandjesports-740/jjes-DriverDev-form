@@ -1,57 +1,769 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>J&amp;J Esport Driver Development &amp; Trackside Services Storefront (v14)</title> <style> :root { --bg: #0b0d11; --surface: #141820; --surface-2: #1b212c; --border: #2a3342; --text: #f3f4f6; --muted: #9ca3af; --accent: #f97316; --accent-hover: #fb923c; --success: #22c55e; --radius: 12px; }
-- { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px 16px 72px; } .container { max-width: 900px; margin: 0 auto; } header { text-align: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); } header h1 { font-size: 1.95rem; letter-spacing: 0.02em; color: #fff; } header h1 span { color: var(--accent); } header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; max-width: 680px; margin-left: auto; margin-right: auto; } .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; } .card h2 { font-size: 1.2rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .card h2 .step { background: var(--accent); color: #0b0d11; font-weight: 800; font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; } .card .subtitle { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; } .subsection-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 18px 0 10px; } .subsection-label:first-of-type { margin-top: 4px; } .note-box { background: rgba(249, 115, 22, 0.09); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; font-size: 0.85rem; color: #fde68a; margin-bottom: 16px; font-style: italic; } .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; } .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; } label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #e5e7eb; } label .req { color: var(--accent); } input[type="text"], input[type="email"], input[type="number"], select, textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 10px 12px; font-size: 0.92rem; font-family: inherit; } input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); } input:disabled { opacity: 0.55; cursor: not-allowed; } textarea { min-height: 96px; resize: vertical; } .hint { font-size: 0.78rem; color: var(--muted); margin-top: 5px; } .tier-card, .curr-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; transition: border-color 0.15s, background 0.15s; display: flex; flex-direction: column; height: 100%; } .tier-card:hover, .curr-card:hover { border-color: var(--accent); } .tier-card.selected, .curr-card.selected { border-color: var(--accent); background: rgba(249, 115, 22, 0.08); } .tier-card input[type="radio"] { margin-right: 6px; accent-color: var(--accent); } .tier-title { font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; } .tier-price { color: var(--accent); font-weight: 700; font-size: 0.9rem; margin: 4px 0 6px; } .tier-card ul, .curr-card ul { padding-left: 16px; color: var(--muted); font-size: 0.8rem; line-height: 1.45; } .curr-badge, .included-badge, .discount-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 999px; background: rgba(249, 115, 22, 0.16); color: var(--accent); } .curr-badge { margin-bottom: 6px; align-self: flex-start; } .included-badge { margin-left: 6px; display: none; } .discount-badge { margin-left: 6px; background: rgba(34, 197, 94, 0.16); color: var(--success); display: none; } .discount-badge.visible { display: inline-block; } .builder-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; flex-wrap: wrap; transition: border-color 0.15s, background 0.15s, opacity 0.15s; } .builder-row.active { border-color: var(--accent); background: rgba(249, 115, 22, 0.07); } .builder-row.excluded { opacity: 0.52; background: #12161d; } .builder-row.excluded .included-badge { display: inline-block; } .builder-check { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; cursor: pointer; margin-bottom: 0; } .builder-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; } .item-info strong { font-size: 0.92rem; display: block; color: var(--text); } .item-info span { font-size: 0.8rem; color: var(--muted); font-weight: 400; } .item-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .ctrl-group { display: flex; align-items: center; gap: 6px; } .ctrl-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; } .item-price { color: var(--accent); font-weight: 700; font-size: 0.9rem; min-width: 72px; text-align: right; } .item-control input[type="number"] { width: 68px; text-align: center; padding: 6px 8px; } .item-control select { width: auto; min-width: 132px; padding: 6px 10px; font-size: 0.86rem; } .checkbox-banner { display: flex; align-items: flex-start; gap: 10px; background: rgba(249, 115, 22, 0.08); border: 1px solid rgba(249, 115, 22, 0.35); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; cursor: pointer; } .checkbox-banner input { margin-top: 3px; accent-color: var(--accent); transform: scale(1.15); } .ddp-fields.hidden { display: none; } .summary-bar { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; } .summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 5px 0; font-size: 0.92rem; } .summary-row span:last-child { text-align: right; max-width: 62%; } .summary-row.savings span:last-child { color: var(--success); font-weight: 600; } .summary-row.total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 10px; font-weight: 700; font-size: 1.05rem; color: #fff; } .summary-row.total span:last-child { color: var(--accent); } .btn-row { display: flex; gap: 12px; flex-wrap: wrap; } button { background: var(--accent); color: #0b0d11; border: none; border-radius: 8px; padding: 12px 20px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.15s; } button:hover { background: var(--accent-hover); } button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); } button.secondary:hover { border-color: var(--accent); } .output-box { margin-top: 16px; padding: 14px; background: #0d1117; border: 1px solid var(--success); border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; white-space: pre-wrap; color: #d1fae5; display: none; } .output-box.visible { display: block; } .discount-table-wrap { margin-top: 14px; overflow-x: auto; } .discount-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; } .discount-table th, .discount-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--border); } .discount-table th { background: rgba(249, 115, 22, 0.12); color: var(--accent); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; } .discount-table tr:last-child td { border-bottom: none; }
-/* v14 Spacing & Curriculum Block Layout Fixes */ #curriculumGrid { gap: 16px; align-items: stretch; margin-bottom: 20px; } .curr-card { padding: 18px 16px; justify-content: flex-start; } .curr-card .curr-badge { margin-bottom: 10px; } .curr-card .tier-title { margin-bottom: 2px; } .curr-card .tier-price { margin: 6px 0 10px; } .curr-card ul { margin-top: 4px; padding-left: 18px; line-height: 1.5; } .curr-card li + li { margin-top: 6px; } .subsection-label { margin: 22px 0 12px; } .builder-row { padding: 14px 16px; margin-bottom: 12px; gap: 14px; } .card { padding: 24px; margin-bottom: 22px; } </style> </head> <body> <div class="container"> <header> <h1>J&amp;J <span>Esports</span></h1> <p>Professional Tools &amp; Race Night Services, Dedicated Test Sessions with Modular Coaching Curriculums, and the optional Driver Development Program Application built for competitive sim racing drivers.</p> </header>
-<form id="storefrontForm" action="https://api.web3forms.com/submit" method="POST"> <input type="hidden" name="access_key" value="569fd5ba-92b3-4d95-a78e-12e3503be260" /> <input type="hidden" name="subject" value="New J&amp;J Esports Storefront Order Submission" /> <input type="hidden" name="from_name" value="J&amp;J Esports Storefront" /> <input type="hidden" name="botcheck" value="" style="display: none;" /> <!-- Client & Driver Info --> <section class="card"> <h2><span class="step">INFO</span> Client &amp; Driver Details</h2> <p class="subtitle">Tell us who you are so we can confirm your booking, invoice deposit, or review your Driver Development Program application.</p> <div class="grid-2"> <div> <label for="driverName">Full Name <span class="req">*</span></label> <input type="text" id="driverName" name="driverName" placeholder="e.g., Alex Mercer" required /> </div> <div> <label for="driverEmail">Email Address <span class="req">*</span></label> <input type="email" id="driverEmail" name="driverEmail" placeholder="driver@example.com" required /> </div> </div> <div class="grid-2" style="margin-top:12px;"> <div> <label for="teamName">Team / League (Optional)</label> <input type="text" id="teamName" name="teamName" placeholder="e.g., Independent / Dirt Late Model Series" /> </div> <div> <label for="simPlatform">Primary Sim / Discipline</label> <input type="text" id="simPlatform" name="simPlatform" placeholder="e.g., iRacing, rFactor, NR2003, Dirt Late Models" /> </div> </div> </section>
-<!-- SECTION 1: Professional Tools & Race Night Services --> <section class="card" id="raceNightsSection"> <h2><span class="step">SECTION 1</span> Professional Tools &amp; Race Night Services</h2> <p class="subtitle">Select your commitment level, then choose from our three core race-day tier options: Spotting ($15/race), Crew Chief ($15/race), or Full Crew ($30/race standard; $20/race wholesale discount with milestone percentage discount applied directly). Selecting Full Crew automatically excludes individual Spotting and Crew Chief selections to prevent double-billing.</p>
-<div class="subsection-label">Commitment Level</div> <div class="grid-3" id="bundleGrid"> <label class="tier-card selected"> <div class="tier-title"> <input type="radio" name="serviceBundle" value="Single Race" checked /> Single Race </div> <div class="tier-price">Pay-Per-Event (Locked to 1 Race)</div> <ul> <li>Individual race-day support</li> <li>No long-term commitment required</li> <li>Ideal for one-off or special events</li> </ul> </label> <label class="tier-card"> <div class="tier-title"> <input type="radio" name="serviceBundle" value="Select Amount of Races" /> Select Amount of Races </div> <div class="tier-price">Custom Multi-Race Block</div> <ul> <li>Choose your exact race count</li> <li>Consistent spotter &amp; crew carryover</li> <li>Priority scheduling for selected rounds</li> </ul> </label> <label class="tier-card"> <div class="tier-title"> <input type="radio" name="serviceBundle" value="Full Season Support" /> Full Season Support </div> <div class="tier-price">Full Series Coverage (Milestone Discount on Full Crew)</div> <ul> <li>All scheduled season events covered</li> <li>Full Crew wholesale rate: <strong>$20/race</strong> with milestone percentage discount applied directly (reg. $30/race)</li> <li>Ongoing strategy &amp; telemetry continuity</li> </ul> </label> </div>
-<div id="singleRaceLockNote" class="hint" style="margin-top:10px; color:#fde68a;"> Events inputs are locked to <strong>1</strong> while <strong>Single Race</strong> is selected. Switch to Select Amount of Races or Full Season Support to book multiple races. </div>
-<div id="fullSeasonDiscountNote" class="hint" style="margin-top:10px; color:#86efac; display:none;"> Wholesale discount active: <strong>Full Crew</strong> is reduced to <strong>$20.00/race</strong> with milestone percentage discounts applied directly (reg. $30.00/race) under Full Season Support. </div>
-<div class="subsection-label">Multi-Night Volume Discounts (SOP Milestone Scale: 5 to 30 Nights)</div> <div class="hint" style="margin-bottom:8px;"> For <strong>Select Amount of Races</strong>, volume discounts automatically apply to Spotting, Crew Chief, and Full Crew every 5 nights (up to 25% off at 30+ nights). </div> <div class="discount-table-wrap"> <table class="discount-table"> <thead> <tr> <th>Nights / Events</th> <th>Spotting ($15/night base)</th> <th>Crew Chief ($15/night base)</th> <th>Full Crew ($30/night base)</th> <th>Discount Tier</th> </tr> </thead> <tbody> <tr><td>5 Nights</td><td>$75.00 ($15.00/ea)</td><td>$75.00 ($15.00/ea)</td><td>$150.00 ($30.00/ea)</td><td>Standard Rate (0%)</td></tr> <tr><td>10 Nights</td><td>$142.50 ($14.25/ea)</td><td>$142.50 ($14.25/ea)</td><td>$285.00 ($28.50/ea)</td><td>5% Volume Discount</td></tr> <tr><td>15 Nights</td><td>$202.50 ($13.50/ea)</td><td>$202.50 ($13.50/ea)</td><td>$405.00 ($27.00/ea)</td><td>10% Volume Discount</td></tr> <tr><td>20 Nights</td><td>$255.00 ($12.75/ea)</td><td>$255.00 ($12.75/ea)</td><td>$510.00 ($25.50/ea)</td><td>15% Volume Discount</td></tr> <tr><td>25 Nights</td><td>$300.00 ($12.00/ea)</td><td>$300.00 ($12.00/ea)</td><td>$600.00 ($24.00/ea)</td><td>20% Volume Discount</td></tr> <tr><td>30 Nights</td><td>$337.50 ($11.25/ea)</td><td>$337.50 ($11.25/ea)</td><td>$675.00 ($22.50/ea)</td><td>25% Volume Discount</td></tr> </tbody> </table> </div>
-<div class="subsection-label">Core Race-Day Tiers</div>
-<div class="builder-row" data-row data-included-row> <label class="builder-check" for="rnSpotting"> <input type="checkbox" class="rn-check" id="rnSpotting" data-label="Spotting" data-qty="rnSpottingQty" data-unit-price="15" data-included-in-full="true" /> <div class="item-info"> <strong>Spotting <span class="included-badge">Included in Full Crew</span></strong> <span>$15/race &mdash; Dedicated race-night spotter for traffic calls, restarts, and wreck avoidance</span> </div> </label> <div class="item-control"> <div class="ctrl-group"> <span class="ctrl-label">Races</span> <input type="number" class="rn-qty" id="rnSpottingQty" min="1" value="1" data-check="rnSpotting" aria-label="Spotting race count" /> </div> <span class="item-price" id="rnSpottingPrice">$15.00</span> </div> </div>
-<div class="builder-row" data-row data-included-row> <label class="builder-check" for="rnCrewChief"> <input type="checkbox" class="rn-check" id="rnCrewChief" data-label="Crew Chief" data-qty="rnCrewChiefQty" data-unit-price="15" data-included-in-full="true" /> <div class="item-info"> <strong>Crew Chief <span class="included-badge">Included in Full Crew</span></strong> <span>$15/race &mdash; Dedicated race engineer, pit-box management, pit strategy, tire/fuel windows, caution decisions, and live race calls</span> </div> </label> <div class="item-control"> <div class="ctrl-group"> <span class="ctrl-label">Races</span> <input type="number" class="rn-qty" id="rnCrewChiefQty" min="1" value="1" data-check="rnCrewChief" aria-label="Crew Chief race count" /> </div> <span class="item-price" id="rnCrewChiefPrice">$15.00</span> </div> </div>
-<div class="builder-row" data-row> <label class="builder-check" for="rnFullCrew"> <input type="checkbox" class="rn-check" id="rnFullCrew" data-label="Full Crew" data-qty="rnFullCrewQty" data-unit-price="30" /> <div class="item-info"> <strong>Full Crew <span class="discount-badge" id="fullCrewDiscountBadge">Wholesale -$10/race &middot; Milestone Discount</span></strong> <span id="fullCrewDesc">$30/race &mdash; Complete trackside pairing: includes both Spotting and Crew Chief (excludes individual selections above to prevent double-billing)</span> </div> </label> <div class="item-control"> <div class="ctrl-group"> <span class="ctrl-label">Races</span> <input type="number" class="rn-qty" id="rnFullCrewQty" min="1" value="1" data-check="rnFullCrew" aria-label="Full Crew race count" /> </div> <span class="item-price" id="rnFullCrewPrice">$30.00</span> </div> </div>
-<div class="subsection-label">Optional Add-On</div> <div class="builder-row" data-row> <label class="builder-check" for="rnCustom"> <input type="checkbox" class="rn-check" id="rnCustom" data-label="Custom Race-Night Add-On" data-qty="rnCustomQty" /> <div class="item-info"> <strong>Custom Race-Night Add-On</strong> <span>Add a specialized request or custom multi-event schedule</span> </div> </label> <div class="item-control"> <div class="ctrl-group"> <span class="ctrl-label">Races</span> <input type="number" class="rn-qty" id="rnCustomQty" min="1" value="1" data-check="rnCustom" aria-label="Custom Race-Night Add-On race count" /> </div> <span class="item-price">Quote</span> </div> </div>
-<div id="customRaceWrap" style="display:none; margin-top:8px;"> <label for="customRaceDetails">Custom Race-Night Details</label> <input type="text" id="customRaceDetails" placeholder="e.g., 5-race summer series, specific dates/tracks, extra support requests" /> </div> </section>
-<!-- SECTION 2: Test Sessions & Modular Coaching Curriculums --> <section class="card" id="testSessionsSection"> <h2><span class="step">SECTION 2</span> Test Sessions &amp; Coaching Curriculums</h2> <p class="subtitle">When you book a test session, you are booking dedicated track time. Choose your duration tier below to see how the modular coaching curriculum expands from core fundamentals (1-hr) to full-program coverage (3-hr).</p>
-<div class="subsection-label">Modular Coaching Curriculum by Session Duration</div> <div class="grid-3" id="curriculumGrid"> <div class="curr-card selected" data-hours="1" data-price="10"> <span class="curr-badge">Core Focus</span> <div class="tier-title">1-Hour Test Session</div> <div class="tier-price">$10.00 / session</div> <ul> <li>Baseline telemetry analysis</li> <li>Driving line optimization</li> <li>Braking &amp; throttle trace review</li> </ul> </div> <div class="curr-card" data-hours="2" data-price="20"> <span class="curr-badge">Expanded</span> <div class="tier-title">2-Hour Test Session</div> <div class="tier-price">$20.00 / session</div> <ul> <li><strong>Everything in 1-Hour</strong></li> <li>Reaction training &amp; focus endurance</li> <li>Ergonomic setup guidance</li> <li>Defensive &amp; offensive passing techniques</li> </ul> </div> <div class="curr-card" data-hours="3" data-price="30"> <span class="curr-badge">Full Program</span> <div class="tier-title">3-Hour Test Session</div> <div class="tier-price">$30.00 / session</div> <ul> <li><strong>Everything in 1-Hour &amp; 2-Hour</strong></li> <li>Fuel &amp; tire management</li> <li>Race stint preparation</li> <li>Post-session data logging, comparative telemetry &amp; personalized improvement report</li> </ul> </div> </div>
-<div class="subsection-label" style="margin-top:20px;">Test Session Goals</div> <p class="subtitle" style="margin-bottom:10px;">Select one or more focus areas for your test session and share any driver notes below.</p> <div class="grid-3" id="testSessionGoalsGrid"> <label class="curr-card" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"> <input type="checkbox" class="ts-goal-check" name="testSessionGoals" value="Qualifying pace &amp; single-lap speed" style="margin-top:3px;accent-color:var(--accent);" /> <span><strong>Qualifying Pace</strong><br /><span style="color:var(--muted);font-size:0.88em;">Single-lap speed, braking markers &amp; exit traction</span></span> </label> <label class="curr-card" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"> <input type="checkbox" class="ts-goal-check" name="testSessionGoals" value="Long-run consistency &amp; tire/fuel management" style="margin-top:3px;accent-color:var(--accent);" /> <span><strong>Long-Run Consistency</strong><br /><span style="color:var(--muted);font-size:0.88em;">Tire/fuel management &amp; stint pace repeatability</span></span> </label> <label class="curr-card" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"> <input type="checkbox" class="ts-goal-check" name="testSessionGoals" value="Racecraft, traffic &amp; passing execution" style="margin-top:3px;accent-color:var(--accent);" /> <span><strong>Racecraft &amp; Passing</strong><br /><span style="color:var(--muted);font-size:0.88em;">Traffic reading, defensive lines &amp; overtaking</span></span> </label> </div> <div class="subsection-label" style="margin-top:18px;">Session Details</div> <div class="grid-3" id="testSessionDetailsGrid" style="margin-bottom:14px;"> <div> <label for="testSessionSim">Sim</label> <input type="text" id="testSessionSim" name="testSessionSim" placeholder="e.g., iRacing, rFactor 2, NR2003" /> </div> <div> <label for="testSessionTrack">Track</label> <input type="text" id="testSessionTrack" name="testSessionTrack" placeholder="e.g., Charlotte Motor Speedway, Spa" /> </div> <div> <label for="testSessionCar">Car</label> <input type="text" id="testSessionCar" name="testSessionCar" placeholder="e.g., Dirt Late Model, GT3, Cup Car" /> </div> </div> <div style="margin-top:12px;"> <label for="testSessionOutcomeGoal">What are you looking to get out of this session?</label> <textarea id="testSessionOutcomeGoal" name="testSessionOutcomeGoal" rows="3" placeholder="Describe the results or takeaways you want from this session..."></textarea> </div> <div style="margin-top:12px;"> <label for="testSessionFocusGoal">What do we need to focus on?</label> <textarea id="testSessionFocusGoal" name="testSessionFocusGoal" rows="3" placeholder="Share specific corners, car balance issues, habits, or techniques to work on..."></textarea> </div> <div style="margin-top:12px;"> <label for="testSessionComments">Driver Comments &amp; Session Notes (Optional)</label> <textarea id="testSessionComments" name="testSessionComments" rows="3" placeholder="Share specific tracks, car balance issues, corners, or goals you want to focus on..." style="width:100%;margin-top:6px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;resize:vertical;"></textarea> </div>
-</section>
-<!-- SECTION 3: Optional Driver Development Program Application --> <section class="card" id="ddpSection"> <h2><span class="step">SECTION 3</span> Driver Development Program Application <span style="font-size:0.8rem;color:var(--muted);font-weight:500;">(Optional)</span></h2> <div class="note-box">Note: This section is exclusively for the Driver Development Program and is optional/not required for clients strictly purchasing &agrave; la carte services.</div> <label class="checkbox-banner"> <input type="checkbox" id="toggleDDP" /> <div> <strong style="display:block;font-size:0.93rem;">I am applying for the Driver Development Program</strong> <span class="hint" style="display:block;margin-top:2px;">Leave unchecked if you are only booking race-night services or test sessions.</span> </div> </label>
-<div id="ddpFields" class="ddp-fields hidden"> <div style="margin-bottom:14px;"> <label for="whyJJ">Why J&amp;J Esports</label> <textarea id="whyJJ" placeholder="Explain why you chose J&amp;J Esports and what you hope to achieve through the Driver Development Program."></textarea> </div> <div class="grid-2" style="margin-bottom:14px;"> <div> <label for="expLevel">Sim Racing Experience Level</label> <select id="expLevel"> <option value="">Select experience level...</option> <option value="Beginner">Beginner</option> <option value="Intermediate">Intermediate</option> <option value="Advanced">Advanced</option> <option value="Pro / Competitive">Pro / Competitive</option> </select> </div> <div> <label for="simDuration">Duration in Sim Racing</label> <input type="text" id="simDuration" placeholder="e.g., 18 months / 4 years" /> </div> </div> </div>
-<!-- Open Narrative Text Box (Always Visible) --> <div id="driverIntakeNarrativeWrap" style="margin-top:16px;"> <div class="subsection-label" style="margin-top:4px;">Driver Intake Narrative Questionnaire</div> <label for="openNarrative">Open Narrative / Driver Goals &amp; Additional Background</label> <textarea id="openNarrative" placeholder="Explain your goals as a driver, plus share any relevant racing history, league participation, notable results, hardware/rig setup, or other details you would like the team to know."></textarea> <div class="hint">Directly available for all drivers &mdash; no DDP checkbox required.</div> </div> </section>
-<!-- Summary & Submit --> <section class="card"> <h2><span class="step">SUMMARY</span> Order Summary &amp; Deposit Estimate</h2> <p class="subtitle">Standard priced services require a 50% upfront deposit. Full Season Support applies a wholesale discount to Full Crew ($20/race instead of $30/race) with milestone percentage discounts applied directly. Custom Add-Ons are confirmed via email.</p>
-<div class="summary-bar"> <div class="summary-row"><span>Section 1 &mdash; Commitment Level</span><span id="summaryBundle">Single Race</span></div> <div class="summary-row"><span>Section 1 &mdash; Race Night Services</span><span id="summaryRaces">None selected</span></div> <div class="summary-row savings" id="summarySavingsRow" style="display:none;"><span>Section 1 &mdash; Full Season Wholesale Savings</span><span id="summarySavings">-$0.00</span></div> <div class="summary-row"><span>Section 1 &mdash; Priced Subtotal</span><span id="summaryRaceSubtotal">$0.00</span></div> <div class="summary-row"><span>Section 2 &mdash; Test Sessions</span><span id="summaryTests">None selected</span></div> <div class="summary-row"><span>Priced Subtotal (Combined)</span><span id="summarySubtotal">$0.00</span></div> <div class="summary-row"><span>Section 3 &mdash; DDP Application</span><span id="summaryDDP">No (&agrave; la carte)</span></div> <div class="summary-row total"><span>Estimated 50% Upfront Deposit</span><span id="summaryDeposit">$0.00</span></div> </div>
-<div class="btn-row"> <button type="submit">Generate Order Summary</button> <button type="button" class="secondary" id="copyBtn">Copy Summary</button> <button type="button" class="secondary">Reset Form</button> </div>
-<div id="orderOutput" class="output-box" aria-live="polite"></div> </section> </form> </div>
-<script> const bundleCards = document.querySelectorAll('.tier-card'); const currCards = document.querySelectorAll('.curr-card'); const rnFullCrew = document.getElementById('rnFullCrew'); const rnCustom = document.getElementById('rnCustom'); const customRaceWrap = document.getElementById('customRaceWrap'); const singleRaceLockNote = document.getElementById('singleRaceLockNote'); const fullSeasonDiscountNote = document.getElementById('fullSeasonDiscountNote'); const fullCrewDiscountBadge = document.getElementById('fullCrewDiscountBadge'); const fullCrewDesc = document.getElementById('fullCrewDesc'); const summarySavingsRow = document.getElementById('summarySavingsRow'); const summarySavings = document.getElementById('summarySavings'); const toggleDDP = document.getElementById('toggleDDP'); const ddpFields = document.getElementById('ddpFields'); const orderOutput = document.getElementById('orderOutput'); function getMilestoneDiscountRate(qty) { if (isSingleRaceSelected()) return 0; return Math.min(0.25, Math.max(0, (Math.floor(qty / 5) - 1) * 0.05)); }
-function getSelectedBundle() { return document.querySelector('input[name="serviceBundle"]:checked')?.value || 'Single Race'; }
-function isSingleRaceSelected() { return getSelectedBundle() === 'Single Race'; }
-function isFullSeasonSelected() { return getSelectedBundle() === 'Full Season Support'; }
-function getUnitPrice(cb) { const basePrice = parseFloat(cb.dataset.unitPrice); if (isNaN(basePrice)) return NaN; if (cb.id === 'rnFullCrew' && isFullSeasonSelected()) return 20; return basePrice; }
-function getLineTotal(cb, qty) { const unitPrice = getUnitPrice(cb); if (isNaN(unitPrice)) return NaN; const rawTotal = unitPrice * qty; const milestoneDiscount = getMilestoneDiscountRate(qty); return rawTotal * (1 - milestoneDiscount); }
-function applySection1Rules() { const singleRace = isSingleRaceSelected(); const fullSeason = isFullSeasonSelected(); const fullSelected = rnFullCrew.checked; singleRaceLockNote.style.display = singleRace ? 'block' : 'none'; fullSeasonDiscountNote.style.display = fullSeason ? 'block' : 'none'; fullCrewDiscountBadge.classList.toggle('visible', fullSeason); fullCrewDesc.textContent = fullSeason ? '$20/race with milestone percentage discount (reg. $30/race) &mdash; Complete trackside pairing: includes both Spotting and Crew Chief (excludes individual selections above to prevent double-billing)' : '$30/race &mdash; Complete trackside pairing: includes both Spotting and Crew Chief (excludes individual selections above to prevent double-billing)';
-document.querySelectorAll('.rn-check[data-included-in-full="true"]').forEach(cb => { const row = cb.closest('[data-row]'); if (fullSelected) { cb.checked = false; cb.disabled = true; if (row) row.classList.add('excluded'); } else { cb.disabled = false; if (row) row.classList.remove('excluded'); } });
-document.querySelectorAll('.rn-qty').forEach(qty => { const cb = document.getElementById(qty.dataset.check); const excluded = Boolean(cb && cb.disabled); if (singleRace) { qty.value = '1'; qty.disabled = true; } else { qty.disabled = excluded; } }); }
-function syncRowHighlight() { document.querySelectorAll('[data-row]').forEach(row => { const cb = row.querySelector('input[type="checkbox"]'); row.classList.toggle('active', Boolean(cb && cb.checked)); }); }
-function updateSummary() { applySection1Rules(); const selectedBundle = getSelectedBundle(); document.getElementById('summaryBundle').textContent = selectedBundle;
-let raceSubtotal = 0; let totalSavings = 0; const selectedRaces = []; document.querySelectorAll('.rn-check').forEach(cb => { const qtyInput = document.getElementById(cb.dataset.qty); const qty = isSingleRaceSelected() ? 1 : Math.max(1, parseInt(qtyInput?.value, 10) || 1); const basePrice = parseFloat(cb.dataset.unitPrice); const unitPrice = getUnitPrice(cb); if (!isNaN(unitPrice)) { const lineTotal = getLineTotal(cb, qty); raceSubtotal += lineTotal; const savings = (basePrice * qty) - lineTotal; if (savings > 0) totalSavings += savings; selectedRaces.push( cb.dataset.label + ' (' + qty + (qty === 1 ? ' event, $' : ' events, $') + lineTotal.toFixed(2) + (savings > 0 ? ', saved $' + savings.toFixed(2) : '') + ')' ); } else if (cb.checked) { selectedRaces.push(cb.dataset.label + ' (' + qty + (qty === 1 ? ' event, Quote)' : ' events, Quote)')); } });
-document.getElementById('summaryRaces').textContent = selectedRaces.length ? selectedRaces.join(', ') : 'None selected'; if (totalSavings > 0) { summarySavingsRow.style.display = 'flex'; summarySavings.textContent = '-$' + totalSavings.toFixed(2); } else { summarySavingsRow.style.display = 'none'; } document.getElementById('summaryRaceSubtotal').textContent = '$' + raceSubtotal.toFixed(2);
-const activeCurr = document.querySelector('.curr-card.selected'); const testSubtotal = activeCurr ? (parseFloat(activeCurr.dataset.price) || 0) : 0; const testLabel = activeCurr ? (activeCurr.querySelector('.tier-title')?.textContent?.trim() + ' ($' + testSubtotal.toFixed(2) + ')') : 'None selected'; document.getElementById('summaryTests').textContent = testLabel;
-const subtotal = raceSubtotal + testSubtotal; const deposit = subtotal * 0.5; document.getElementById('summarySubtotal').textContent = '$' + subtotal.toFixed(2); document.getElementById('summaryDeposit').textContent = '$' + deposit.toFixed(2); document.getElementById('summaryDDP').textContent = toggleDDP.checked ? 'Yes (&agrave; la carte)' : 'No (&agrave; la carte)'; syncRowHighlight(); }
-bundleCards.forEach(card => { card.addEventListener('click', () => { bundleCards.forEach(c => c.classList.remove('selected')); card.classList.add('selected'); const radio = card.querySelector('input[type="radio"]'); if (radio) radio.checked = true; updateSummary(); }); });
-currCards.forEach(card => { card.addEventListener('click', () => { currCards.forEach(c => c.classList.remove('selected')); card.classList.add('selected'); const targetPrice = card.dataset.price; document.querySelectorAll('.ts-dur').forEach(sel => { sel.value = targetPrice; }); updateSummary(); }); });
-rnCustom.addEventListener('change', () => { customRaceWrap.style.display = rnCustom.checked ? 'block' : 'none'; updateSummary(); });
-toggleDDP.addEventListener('change', () => { ddpFields.classList.toggle('hidden', !toggleDDP.checked); updateSummary(); });
-document.querySelectorAll('.rn-check, .ts-goal-check').forEach(el => { el.addEventListener('change', updateSummary); });
-document.querySelectorAll('.rn-qty').forEach(el => { const handler = () => { const cb = document.getElementById(el.dataset.check); if (cb && !cb.disabled && !cb.checked) cb.checked = true; updateSummary(); }; el.addEventListener('change', handler); el.addEventListener('input', handler); });
-function buildSummaryText() { const name = document.getElementById('driverName').value.trim() || '(Not provided)'; const email = document.getElementById('driverEmail').value.trim() || '(Not provided)'; const team = document.getElementById('teamName').value.trim(); const sim = document.getElementById('simPlatform').value.trim(); const bundle = getSelectedBundle();
-let raceSubtotal = 0; let totalSavings = 0; const races = []; document.querySelectorAll('.rn-check:checked').forEach(cb => { const qtyInput = document.getElementById(cb.dataset.qty); const qty = isSingleRaceSelected() ? 1 : Math.max(1, parseInt(qtyInput?.value, 10) || 1); const basePrice = parseFloat(cb.dataset.unitPrice); const unitPrice = getUnitPrice(cb); if (!isNaN(unitPrice)) { const lineTotal = getLineTotal(cb, qty); raceSubtotal += lineTotal; const savings = (basePrice * qty) - lineTotal; if (savings > 0) totalSavings += savings; races.push( '- ' + cb.dataset.label + ' x' + qty + (qty === 1 ? ' event' : ' events') + ' ($' + lineTotal.toFixed(2) + (savings > 0 ? '; wholesale discount applied, saved $' + savings.toFixed(2) : '') + ')' ); } else { races.push('- ' + cb.dataset.label + ' x' + qty + (qty === 1 ? ' event' : ' events') + ' (Quote)'); } }); const customDetail = document.getElementById('customRaceDetails').value.trim();
-const activeCurr = document.querySelector('.curr-card.selected'); const testSubtotal = activeCurr ? (parseFloat(activeCurr.dataset.price) || 0) : 0; const hours = activeCurr ? activeCurr.dataset.hours : '1'; const sessions = []; document.querySelectorAll('.ts-goal-check:checked').forEach(cb => { sessions.push('- ' + cb.value); }); if (sessions.length === 0) { sessions.push('- Test Session (' + hours + '-hr) ($' + testSubtotal.toFixed(2) + ')'); }
-const subtotal = raceSubtotal + testSubtotal; const lines = [ 'J&J ESPORTS &mdash; STOREFRONT ORDER SUMMARY', '=========================================', 'Driver: ' + name, 'Email: ' + email ]; if (team) lines.push('Team / League: ' + team); if (sim) lines.push('Primary Sim / Discipline: ' + sim); lines.push(''); lines.push('SECTION 1 &mdash; PROFESSIONAL TOOLS & RACE NIGHT SERVICES'); lines.push('Commitment Level: ' + bundle); lines.push(races.length ? races.join('\n') : '- None'); if (totalSavings > 0) lines.push('Full Season Wholesale Discount (Full Crew): -$' + totalSavings.toFixed(2)); if (rnCustom.checked && customDetail) lines.push('Custom Race-Night Details: ' + customDetail); lines.push('Section 1 Priced Subtotal: $' + raceSubtotal.toFixed(2)); lines.push(''); lines.push('SECTION 2 &mdash; TEST SESSIONS & COACHING CURRICULUM'); lines.push(sessions.join('\n')); lines.push('Test Sessions Subtotal: $' + testSubtotal.toFixed(2)); lines.push(''); lines.push('Combined Priced Subtotal: $' + subtotal.toFixed(2)); lines.push('Estimated 50% Upfront Deposit: $' + (subtotal * 0.5).toFixed(2));
-if (toggleDDP.checked) { lines.push(''); lines.push('SECTION 3 &mdash; DRIVER DEVELOPMENT PROGRAM APPLICATION'); lines.push('Why J&J Esports: ' + (document.getElementById('whyJJ').value.trim() || '(Blank)')); lines.push('Experience Level: ' + (document.getElementById('expLevel').value || '(Not selected)')); lines.push('Duration in Sim Racing: ' + (document.getElementById('simDuration').value.trim() || '(Blank)')); } const openNarrativeVal = document.getElementById('openNarrative').value.trim(); if (openNarrativeVal) { lines.push(''); lines.push('DRIVER INTAKE NARRATIVE QUESTIONNAIRE'); lines.push(openNarrativeVal); } return lines.join('\n'); }
-document.getElementById('storefrontForm').addEventListener('submit', e => { e.preventDefault(); orderOutput.textContent = buildSummaryText(); orderOutput.classList.add('visible'); });
-document.getElementById('copyBtn').addEventListener('click', async () => { const text = buildSummaryText(); orderOutput.textContent = text; orderOutput.classList.add('visible'); try { await navigator.clipboard.writeText(text); } catch {} });
-document.getElementById('storefrontForm').addEventListener('reset', () => { setTimeout(() => { bundleCards.forEach((c, i) => c.classList.toggle('selected', i === 0)); currCards.forEach((c, i) => c.classList.toggle('selected', i === 0)); customRaceWrap.style.display = 'none'; ddpFields.classList.add('hidden'); orderOutput.classList.remove('visible'); updateSummary(); }, 0); });
-updateSummary(); </script> </body> </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J&amp;J Esport Driver Development &amp; Trackside Services Storefront (v14)</title>
+  <style>
+    :root { --bg: #0b0d11; --surface: #141820; --surface-2: #1b212c; --border: #2a3342; --text: #f3f4f6; --muted: #9ca3af; --accent: #f97316; --accent-hover: #fb923c; --success: #22c55e; --radius: 12px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px 16px 72px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    header h1 { font-size: 1.95rem; letter-spacing: 0.02em; color: #fff; }
+    header h1 span { color: var(--accent); }
+    header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 22px; }
+    .card h2 { font-size: 1.2rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card h2 .step { background: var(--accent); color: #0b0d11; font-weight: 800; font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; }
+    .card .subtitle { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+    .subsection-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 22px 0 12px; }
+    .subsection-label:first-of-type { margin-top: 4px; }
+    .note-box { background: rgba(249, 115, 22, 0.09); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; font-size: 0.85rem; color: #fde68a; margin-bottom: 16px; font-style: italic; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #e5e7eb; }
+    label .req { color: var(--accent); }
+    input[type="text"], input[type="email"], input[type="number"], select, textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 10px 12px; font-size: 0.92rem; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    input:disabled { opacity: 0.55; cursor: not-allowed; }
+    textarea { min-height: 96px; resize: vertical; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 5px; }
+    .tier-card, .curr-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; transition: border-color 0.15s, background 0.15s; display: flex; flex-direction: column; height: 100%; }
+    .tier-card:hover, .curr-card:hover { border-color: var(--accent); }
+    .tier-card.selected, .curr-card.selected { border-color: var(--accent); background: rgba(249, 115, 22, 0.08); }
+    .tier-card input[type="radio"] { margin-right: 6px; accent-color: var(--accent); }
+    .tier-title { font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; }
+    .tier-price { color: var(--accent); font-weight: 700; font-size: 0.9rem; margin: 4px 0 6px; }
+    .tier-card ul, .curr-card ul { padding-left: 16px; color: var(--muted); font-size: 0.8rem; line-height: 1.45; }
+    .curr-badge, .included-badge, .discount-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 999px; background: rgba(249, 115, 22, 0.16); color: var(--accent); }
+    .curr-badge { margin-bottom: 6px; align-self: flex-start; }
+    .included-badge { margin-left: 6px; display: none; }
+    .discount-badge { margin-left: 6px; background: rgba(34, 197, 94, 0.16); color: var(--success); display: none; }
+    .discount-badge.visible { display: inline-block; }
+    .builder-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; flex-wrap: wrap; transition: border-color 0.15s, background 0.15s, opacity 0.15s; }
+    .builder-row.active { border-color: var(--accent); background: rgba(249, 115, 22, 0.07); }
+    .builder-row.excluded { opacity: 0.52; background: #12161d; }
+    .builder-row.excluded .included-badge { display: inline-block; }
+    .builder-check { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; cursor: pointer; margin-bottom: 0; }
+    .builder-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .item-info strong { font-size: 0.92rem; display: block; color: var(--text); }
+    .item-info span { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+    .item-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .item-price { color: var(--accent); font-weight: 700; font-size: 0.9rem; min-width: 72px; text-align: right; }
+    .item-control input[type="number"] { width: 68px; text-align: center; padding: 6px 8px; }
+    .item-control select { width: auto; min-width: 132px; padding: 6px 10px; font-size: 0.86rem; }
+    .checkbox-banner { display: flex; align-items: flex-start; gap: 10px; background: rgba(249, 115, 22, 0.08); border: 1px solid rgba(249, 115, 22, 0.35); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; cursor: pointer; }
+    .checkbox-banner input { margin-top: 3px; accent-color: var(--accent); transform: scale(1.15); }
+    .ddp-fields.hidden { display: none; }
+    .summary-bar { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 5px 0; font-size: 0.92rem; }
+    .summary-row span:last-child { text-align: right; max-width: 62%; }
+    .summary-row.savings span:last-child { color: var(--success); font-weight: 600; }
+    .summary-row.total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 10px; font-weight: 700; font-size: 1.05rem; color: #fff; }
+    .summary-row.total span:last-child { color: var(--accent); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    button { background: var(--accent); color: #0b0d11; border: none; border-radius: 8px; padding: 12px 20px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.15s; }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    button.secondary:hover { border-color: var(--accent); }
+    .output-box { margin-top: 16px; padding: 14px; background: #0d1117; border: 1px solid var(--success); border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; white-space: pre-wrap; color: #d1fae5; display: none; }
+    .output-box.visible { display: block; }
+    .discount-table-wrap { margin-top: 14px; overflow-x: auto; }
+    .discount-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .discount-table th, .discount-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--border); }
+    .discount-table th { background: rgba(249, 115, 22, 0.12); color: var(--accent); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .discount-table tr:last-child td { border-bottom: none; }
+    #curriculumGrid { gap: 16px; align-items: stretch; margin-bottom: 20px; }
+    .curr-card { padding: 18px 16px; justify-content: flex-start; }
+    .curr-card .curr-badge { margin-bottom: 10px; }
+    .curr-card .tier-title { margin-bottom: 2px; }
+    .curr-card .tier-price { margin: 6px 0 10px; }
+    .curr-card ul { margin-top: 4px; padding-left: 18px; line-height: 1.5; }
+    .curr-card li + li { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>J&amp;J <span>Esports</span></h1>
+      <p>Professional Tools &amp; Race Night Services, Dedicated Test Sessions with Modular Coaching Curriculums, and the optional Driver Development Program Application built for competitive sim racing drivers.</p>
+    </header>
+
+    <form id="storefrontForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="569fd5ba-92b3-4d95-a78e-12e3503be260" />
+      <input type="hidden" name="subject" value="New J&amp;J Esports Storefront Order Submission" />
+      <input type="hidden" name="from_name" value="J&amp;J Esports Storefront" />
+      <input type="hidden" name="botcheck" value="" style="display: none;" />
+      <input type="hidden" name="order_summary" id="orderSummaryField" value="" />
+
+      <!-- Client & Driver Info -->
+      <section class="card">
+        <h2><span class="step">INFO</span> Client &amp; Driver Details</h2>
+        <p class="subtitle">Tell us who you are so we can confirm your booking, invoice deposit, or review your Driver Development Program application.</p>
+        <div class="grid-2">
+          <div>
+            <label for="driverName">Full Name <span class="req">*</span></label>
+            <input type="text" id="driverName" name="driverName" placeholder="e.g., Alex Mercer" required />
+          </div>
+          <div>
+            <label for="driverEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="driverEmail" name="driverEmail" placeholder="driver@example.com" required />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <label for="teamName">Team / League (Optional)</label>
+            <input type="text" id="teamName" name="teamName" placeholder="e.g., Independent / Dirt Late Model Series" />
+          </div>
+          <div>
+            <label for="simPlatform">Primary Sim / Discipline</label>
+            <input type="text" id="simPlatform" name="simPlatform" placeholder="e.g., iRacing, rFactor, NR2003, Dirt Late Models" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: Professional Tools & Race Night Services -->
+      <section class="card" id="raceNightsSection">
+        <h2><span class="step">SECTION 1</span> Professional Tools &amp; Race Night Services</h2>
+        <p class="subtitle">Select your commitment level, then choose from our three core race-day tier options: Spotting ($15/race), Crew Chief ($15/race), or Full Crew ($30/race standard; $20/race wholesale discount with milestone percentage discount applied directly). Selecting Full Crew automatically excludes individual Spotting and Crew Chief selections to prevent double-billing.</p>
+
+        <div class="subsection-label">Commitment Level</div>
+        <div class="grid-3" id="bundleGrid">
+          <label class="tier-card selected">
+            <div class="tier-title">
+              <input type="radio" name="serviceBundle" value="Single Race" checked /> Single Race
+            </div>
+            <div class="tier-price">Pay-Per-Event (Locked to 1 Race)</div>
+            <ul>
+              <li>Individual race-day support</li>
+              <li>No long-term commitment required</li>
+              <li>Ideal for one-off or special events</li>
+            </ul>
+          </label>
+          <label class="tier-card">
+            <div class="tier-title">
+              <input type="radio" name="serviceBundle" value="Select Amount of Races" /> Select Amount of Races
+            </div>
+            <div class="tier-price">Custom Multi-Race Block</div>
+            <ul>
+              <li>Choose your exact race count</li>
+              <li>Consistent spotter &amp; crew carryover</li>
+              <li>Priority scheduling for selected rounds</li>
+            </ul>
+          </label>
+          <label class="tier-card">
+            <div class="tier-title">
+              <input type="radio" name="serviceBundle" value="Full Season Support" /> Full Season Support
+            </div>
+            <div class="tier-price">Full Series Coverage (Milestone Discount on Full Crew)</div>
+            <ul>
+              <li>All scheduled season events covered</li>
+              <li>Full Crew wholesale rate: <strong>$20/race</strong> with milestone percentage discount applied directly (reg. $30/race)</li>
+              <li>Ongoing strategy &amp; telemetry continuity</li>
+            </ul>
+          </label>
+        </div>
+
+        <div id="singleRaceLockNote" class="hint" style="margin-top:10px; color:#fde68a;">
+          Events inputs are locked to <strong>1</strong> while <strong>Single Race</strong> is selected. Switch to Select Amount of Races or Full Season Support to book multiple races.
+        </div>
+        <div id="fullSeasonDiscountNote" class="hint" style="margin-top:10px; color:#86efac; display:none;">
+          Wholesale discount active: <strong>Full Crew</strong> is reduced to <strong>$20.00/race</strong> with milestone percentage discounts applied directly (reg. $30.00/race) under Full Season Support.
+        </div>
+
+        <div class="subsection-label">Multi-Night Volume Discounts (SOP Milestone Scale: 5 to 30 Nights)</div>
+        <div class="hint" style="margin-bottom:8px;">
+          For <strong>Select Amount of Races</strong>, volume discounts automatically apply to Spotting, Crew Chief, and Full Crew every 5 nights (up to 25% off at 30+ nights).
+        </div>
+        <div class="discount-table-wrap">
+          <table class="discount-table">
+            <thead>
+              <tr>
+                <th>Nights / Events</th>
+                <th>Spotting ($15/night base)</th>
+                <th>Crew Chief ($15/night base)</th>
+                <th>Full Crew ($30/night base)</th>
+                <th>Discount Tier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>5 Nights</td><td>$75.00 ($15.00/ea)</td><td>$75.00 ($15.00/ea)</td><td>$150.00 ($30.00/ea)</td><td>Standard Rate (0%)</td></tr>
+              <tr><td>10 Nights</td><td>$142.50 ($14.25/ea)</td><td>$142.50 ($14.25/ea)</td><td>$285.00 ($28.50/ea)</td><td>5% Volume Discount</td></tr>
+              <tr><td>15 Nights</td><td>$202.50 ($13.50/ea)</td><td>$202.50 ($13.50/ea)</td><td>$405.00 ($27.00/ea)</td><td>10% Volume Discount</td></tr>
+              <tr><td>20 Nights</td><td>$255.00 ($12.75/ea)</td><td>$255.00 ($12.75/ea)</td><td>$510.00 ($25.50/ea)</td><td>15% Volume Discount</td></tr>
+              <tr><td>25 Nights</td><td>$300.00 ($12.00/ea)</td><td>$300.00 ($12.00/ea)</td><td>$600.00 ($24.00/ea)</td><td>20% Volume Discount</td></tr>
+              <tr><td>30 Nights</td><td>$337.50 ($11.25/ea)</td><td>$337.50 ($11.25/ea)</td><td>$675.00 ($22.50/ea)</td><td>25% Volume Discount</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subsection-label">Core Race-Day Tiers</div>
+        <div class="builder-row" data-row data-included-row>
+          <label class="builder-check" for="rnSpotting">
+            <input type="checkbox" class="rn-check" id="rnSpotting" data-label="Spotting" data-qty="rnSpottingQty" data-unit-price="15" data-included-in-full="true" />
+            <div class="item-info">
+              <strong>Spotting <span class="included-badge">Included in Full Crew</span></strong>
+              <span>$15/race &mdash; Dedicated race-night spotter for traffic calls, restarts, and wreck avoidance</span>
+            </div>
+          </label>
+          <div class="item-control">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Races</span>
+              <input type="number" class="rn-qty" id="rnSpottingQty" min="1" value="1" data-check="rnSpotting" aria-label="Spotting race count" />
+            </div>
+            <span class="item-price" id="rnSpottingPrice">$15.00</span>
+          </div>
+        </div>
+
+        <div class="builder-row" data-row data-included-row>
+          <label class="builder-check" for="rnCrewChief">
+            <input type="checkbox" class="rn-check" id="rnCrewChief" data-label="Crew Chief" data-qty="rnCrewChiefQty" data-unit-price="15" data-included-in-full="true" />
+            <div class="item-info">
+              <strong>Crew Chief <span class="included-badge">Included in Full Crew</span></strong>
+              <span>$15/race &mdash; Dedicated race engineer, pit-box management, pit strategy, tire/fuel windows, caution decisions, and live race calls</span>
+            </div>
+          </label>
+          <div class="item-control">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Races</span>
+              <input type="number" class="rn-qty" id="rnCrewChiefQty" min="1" value="1" data-check="rnCrewChief" aria-label="Crew Chief race count" />
+            </div>
+            <span class="item-price" id="rnCrewChiefPrice">$15.00</span>
+          </div>
+        </div>
+
+        <div class="builder-row" data-row>
+          <label class="builder-check" for="rnFullCrew">
+            <input type="checkbox" class="rn-check" id="rnFullCrew" data-label="Full Crew" data-qty="rnFullCrewQty" data-unit-price="30" />
+            <div class="item-info">
+              <strong>Full Crew <span class="discount-badge" id="fullCrewDiscountBadge">Wholesale -$10/race &middot; Milestone Discount</span></strong>
+              <span id="fullCrewDesc">$30/race &mdash; Complete trackside pairing: includes both Spotting and Crew Chief (excludes individual selections above to prevent double-billing)</span>
+            </div>
+          </label>
+          <div class="item-control">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Races</span>
+              <input type="number" class="rn-qty" id="rnFullCrewQty" min="1" value="1" data-check="rnFullCrew" aria-label="Full Crew race count" />
+            </div>
+            <span class="item-price" id="rnFullCrewPrice">$30.00</span>
+          </div>
+        </div>
+
+        <div class="subsection-label">Optional Add-On</div>
+        <div class="builder-row" data-row>
+          <label class="builder-check" for="rnCustom">
+            <input type="checkbox" class="rn-check" id="rnCustom" data-label="Custom Race-Night Add-On" data-qty="rnCustomQty" />
+            <div class="item-info">
+              <strong>Custom Race-Night Add-On</strong>
+              <span>Add a specialized request or custom multi-event schedule</span>
+            </div>
+          </label>
+          <div class="item-control">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Races</span>
+              <input type="number" class="rn-qty" id="rnCustomQty" min="1" value="1" data-check="rnCustom" aria-label="Custom Race-Night Add-On race count" />
+            </div>
+            <span class="item-price">Quote</span>
+          </div>
+        </div>
+
+        <div id="customRaceWrap" style="display:none; margin-top:8px;">
+          <label for="customRaceDetails">Custom Race-Night Details</label>
+          <input type="text" id="customRaceDetails" name="customRaceDetails" placeholder="e.g., 5-race summer series, specific dates/tracks, extra support requests" />
+        </div>
+      </section>
+
+      <!-- SECTION 2: Test Sessions & Modular Coaching Curriculums -->
+      <section class="card" id="testSessionsSection">
+        <h2><span class="step">SECTION 2</span> Test Sessions &amp; Coaching Curriculums</h2>
+        <p class="subtitle">When you book a test session, you are booking dedicated track time. Choose your duration tier below to see how the modular coaching curriculum expands from core fundamentals (1-hr) to full-program coverage (3-hr).</p>
+
+        <div class="subsection-label">Modular Coaching Curriculum by Session Duration</div>
+        <div class="grid-3" id="curriculumGrid">
+          <div class="curr-card selected" data-hours="1" data-price="10">
+            <span class="curr-badge">Core Focus</span>
+            <div class="tier-title">1-Hour Test Session</div>
+            <div class="tier-price">$10.00 / session</div>
+            <ul>
+              <li>Baseline telemetry analysis</li>
+              <li>Driving line optimization</li>
+              <li>Braking &amp; throttle trace review</li>
+            </ul>
+          </div>
+          <div class="curr-card" data-hours="2" data-price="20">
+            <span class="curr-badge">Expanded</span>
+            <div class="tier-title">2-Hour Test Session</div>
+            <div class="tier-price">$20.00 / session</div>
+            <ul>
+              <li><strong>Everything in 1-Hour</strong></li>
+              <li>Reaction training &amp; focus endurance</li>
+              <li>Ergonomic setup guidance</li>
+              <li>Defensive &amp; offensive passing techniques</li>
+            </ul>
+          </div>
+          <div class="curr-card" data-hours="3" data-price="30">
+            <span class="curr-badge">Full Program</span>
+            <div class="tier-title">3-Hour Test Session</div>
+            <div class="tier-price">$30.00 / session</div>
+            <ul>
+              <li><strong>Everything in 1-Hour &amp; 2-Hour</strong></li>
+              <li>Fuel &amp; tire management</li>
+              <li>Race stint preparation</li>
+              <li>Post-session data logging, comparative telemetry &amp; personalized improvement report</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="subsection-label" style="margin-top:20px;">Test Session Goals</div>
+        <p class="subtitle" style="margin-bottom:10px;">Select one or more focus areas for your test session and share any driver notes below.</p>
+        <div class="grid-3" id="testSessionGoalsGrid">
+          <label class="curr-card" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+            <input type="checkbox" class="ts-goal-check" name="testSessionGoals" value="Qualifying pace &amp; single-lap speed" style="margin-top:3px;accent-color:var(--accent);" />
+            <span><strong>Qualifying Pace</strong><br /><span style="color:var(--muted);font-size:0.88em;">Single-lap speed, braking markers &amp; exit traction</span></span>
+          </label>
+          <label class="curr-card" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+            <input type="checkbox" class="ts-goal-check" name="testSessionGoals" value="Long-run consistency &amp; tire/fuel management" style="margin-top:3px;accent-color:var(--accent);" />
+            <span><strong>Long-Run Consistency</strong><br /><span style="color:var(--muted);font-size:0.88em;">Tire/fuel management &amp; stint pace repeatability</span></span>
+          </label>
+          <label class="curr-card" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+            <input type="checkbox" class="ts-goal-check" name="testSessionGoals" value="Racecraft, traffic &amp; passing execution" style="margin-top:3px;accent-color:var(--accent);" />
+            <span><strong>Racecraft &amp; Passing</strong><br /><span style="color:var(--muted);font-size:0.88em;">Traffic reading, defensive lines &amp; overtaking</span></span>
+          </label>
+        </div>
+
+        <div class="subsection-label" style="margin-top:18px;">Session Details</div>
+        <div class="grid-3" id="testSessionDetailsGrid" style="margin-bottom:14px;">
+          <div>
+            <label for="testSessionSim">Sim</label>
+            <input type="text" id="testSessionSim" name="testSessionSim" placeholder="e.g., iRacing, rFactor 2, NR2003" />
+          </div>
+          <div>
+            <label for="testSessionTrack">Track</label>
+            <input type="text" id="testSessionTrack" name="testSessionTrack" placeholder="e.g., Charlotte Motor Speedway, Spa" />
+          </div>
+          <div>
+            <label for="testSessionCar">Car</label>
+            <input type="text" id="testSessionCar" name="testSessionCar" placeholder="e.g., Dirt Late Model, GT3, Cup Car" />
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label for="testSessionOutcomeGoal">What are you looking to get out of this session?</label>
+          <textarea id="testSessionOutcomeGoal" name="testSessionOutcomeGoal" rows="3" placeholder="Describe the results or takeaways you want from this session..."></textarea>
+        </div>
+        <div style="margin-top:12px;">
+          <label for="testSessionFocusGoal">What do we need to focus on?</label>
+          <textarea id="testSessionFocusGoal" name="testSessionFocusGoal" rows="3" placeholder="Share specific corners, car balance issues, habits, or techniques to work on..."></textarea>
+        </div>
+        <div style="margin-top:12px;">
+          <label for="testSessionComments">Driver Comments &amp; Session Notes (Optional)</label>
+          <textarea id="testSessionComments" name="testSessionComments" rows="3" placeholder="Share specific tracks, car balance issues, corners, or goals you want to focus on..." style="width:100%;margin-top:6px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;resize:vertical;"></textarea>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Optional Driver Development Program Application -->
+      <section class="card" id="ddpSection">
+        <h2><span class="step">SECTION 3</span> Driver Development Program Application <span style="font-size:0.8rem;color:var(--muted);font-weight:500;">(Optional)</span></h2>
+        <div class="note-box">Note: This section is exclusively for the Driver Development Program and is optional/not required for clients strictly purchasing &agrave; la carte services.</div>
+        <label class="checkbox-banner">
+          <input type="checkbox" id="toggleDDP" />
+          <div>
+            <strong style="display:block;font-size:0.93rem;">I am applying for the Driver Development Program</strong>
+            <span class="hint" style="display:block;margin-top:2px;">Leave unchecked if you are only booking race-night services or test sessions.</span>
+          </div>
+        </label>
+
+        <div id="ddpFields" class="ddp-fields hidden">
+          <div style="margin-bottom:14px;">
+            <label for="whyJJ">Why J&amp;J Esports</label>
+            <textarea id="whyJJ" name="whyJJ" placeholder="Explain why you chose J&amp;J Esports and what you hope to achieve through the Driver Development Program."></textarea>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div>
+              <label for="expLevel">Sim Racing Experience Level</label>
+              <select id="expLevel" name="expLevel">
+                <option value="">Select experience level...</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+                <option value="Pro / Competitive">Pro / Competitive</option>
+              </select>
+            </div>
+            <div>
+              <label for="simDuration">Duration in Sim Racing</label>
+              <input type="text" id="simDuration" name="simDuration" placeholder="e.g., 18 months / 4 years" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Narrative Text Box (Always Visible) -->
+        <div id="driverIntakeNarrativeWrap" style="margin-top:16px;">
+          <div class="subsection-label" style="margin-top:4px;">Driver Intake Narrative Questionnaire</div>
+          <label for="openNarrative">Open Narrative / Driver Goals &amp; Additional Background</label>
+          <textarea id="openNarrative" name="openNarrative" placeholder="Explain your goals as a driver, plus share any relevant racing history, league participation, notable results, hardware/rig setup, or other details you would like the team to know."></textarea>
+          <div class="hint">Directly available for all drivers &mdash; no DDP checkbox required.</div>
+        </div>
+      </section>
+
+      <!-- Summary & Submit -->
+      <section class="card">
+        <h2><span class="step">SUMMARY</span> Order Summary &amp; Deposit Estimate</h2>
+        <p class="subtitle">Standard priced services require a 50% upfront deposit. Full Season Support applies a wholesale discount to Full Crew ($20/race instead of $30/race) with milestone percentage discounts applied directly. Custom Add-Ons are confirmed via email.</p>
+
+        <div class="summary-bar">
+          <div class="summary-row"><span>Section 1 &mdash; Commitment Level</span><span id="summaryBundle">Single Race</span></div>
+          <div class="summary-row"><span>Section 1 &mdash; Race Night Services</span><span id="summaryRaces">None selected</span></div>
+          <div class="summary-row savings" id="summarySavingsRow" style="display:none;"><span>Section 1 &mdash; Full Season Wholesale Savings</span><span id="summarySavings">-$0.00</span></div>
+          <div class="summary-row"><span>Section 1 &mdash; Priced Subtotal</span><span id="summaryRaceSubtotal">$0.00</span></div>
+          <div class="summary-row"><span>Section 2 &mdash; Test Sessions</span><span id="summaryTests">None selected</span></div>
+          <div class="summary-row"><span>Priced Subtotal (Combined)</span><span id="summarySubtotal">$0.00</span></div>
+          <div class="summary-row"><span>Section 3 &mdash; DDP Application</span><span id="summaryDDP">No (&agrave; la carte)</span></div>
+          <div class="summary-row total"><span>Estimated 50% Upfront Deposit</span><span id="summaryDeposit">$0.00</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="submitBtn">Submit Order via Email</button>
+          <button type="button" class="secondary" id="copyBtn">Copy Summary</button>
+          <button type="reset" class="secondary">Reset Form</button>
+        </div>
+
+        <div id="orderOutput" class="output-box" aria-live="polite"></div>
+      </section>
+    </form>
+  </div>
+
+  <script>
+    const bundleCards = document.querySelectorAll('.tier-card');
+    const currCards = document.querySelectorAll('.curr-card');
+    const rnFullCrew = document.getElementById('rnFullCrew');
+    const rnCustom = document.getElementById('rnCustom');
+    const customRaceWrap = document.getElementById('customRaceWrap');
+    const singleRaceLockNote = document.getElementById('singleRaceLockNote');
+    const fullSeasonDiscountNote = document.getElementById('fullSeasonDiscountNote');
+    const fullCrewDiscountBadge = document.getElementById('fullCrewDiscountBadge');
+    const fullCrewDesc = document.getElementById('fullCrewDesc');
+    const summarySavingsRow = document.getElementById('summarySavingsRow');
+    const summarySavings = document.getElementById('summarySavings');
+    const toggleDDP = document.getElementById('toggleDDP');
+    const ddpFields = document.getElementById('ddpFields');
+    const orderOutput = document.getElementById('orderOutput');
+    const submitBtn = document.getElementById('submitBtn');
+    const orderSummaryField = document.getElementById('orderSummaryField');
+    const storefrontForm = document.getElementById('storefrontForm');
+
+    function getMilestoneDiscountRate(qty) {
+      if (isSingleRaceSelected()) return 0;
+      return Math.min(0.25, Math.max(0, (Math.floor(qty / 5) - 1) * 0.05));
+    }
+
+    function getSelectedBundle() {
+      return document.querySelector('input[name="serviceBundle"]:checked')?.value || 'Single Race';
+    }
+
+    function isSingleRaceSelected() {
+      return getSelectedBundle() === 'Single Race';
+    }
+
+    function isFullSeasonSelected() {
+      return getSelectedBundle() === 'Full Season Support';
+    }
+
+    function getUnitPrice(cb) {
+      const basePrice = parseFloat(cb.dataset.unitPrice);
+      if (isNaN(basePrice)) return NaN;
+      if (cb.id === 'rnFullCrew' && isFullSeasonSelected()) return 20;
+      return basePrice;
+    }
+
+    function getLineTotal(cb, qty) {
+      const unitPrice = getUnitPrice(cb);
+      if (isNaN(unitPrice)) return NaN;
+      const rawTotal = unitPrice * qty;
+      const milestoneDiscount = getMilestoneDiscountRate(qty);
+      return rawTotal * (1 - milestoneDiscount);
+    }
+
+    function applySection1Rules() {
+      const singleRace = isSingleRaceSelected();
+      const fullSeason = isFullSeasonSelected();
+      const fullSelected = rnFullCrew.checked;
+
+      singleRaceLockNote.style.display = singleRace ? 'block' : 'none';
+      fullSeasonDiscountNote.style.display = fullSeason ? 'block' : 'none';
+      fullCrewDiscountBadge.classList.toggle('visible', fullSeason);
+      fullCrewDesc.textContent = fullSeason
+        ? '$20/race with milestone percentage discount (reg. $30/race) — Complete trackside pairing: includes both Spotting and Crew Chief (excludes individual selections above to prevent double-billing)'
+        : '$30/race — Complete trackside pairing: includes both Spotting and Crew Chief (excludes individual selections above to prevent double-billing)';
+
+      document.querySelectorAll('.rn-check[data-included-in-full="true"]').forEach(cb => {
+        const row = cb.closest('[data-row]');
+        if (fullSelected) {
+          cb.checked = false;
+          cb.disabled = true;
+          if (row) row.classList.add('excluded');
+        } else {
+          cb.disabled = false;
+          if (row) row.classList.remove('excluded');
+        }
+      });
+
+      document.querySelectorAll('.rn-qty').forEach(qty => {
+        const cb = document.getElementById(qty.dataset.check);
+        const excluded = Boolean(cb && cb.disabled);
+        if (singleRace) {
+          qty.value = '1';
+          qty.disabled = true;
+        } else {
+          qty.disabled = excluded;
+        }
+      });
+    }
+
+    function syncRowHighlight() {
+      document.querySelectorAll('[data-row]').forEach(row => {
+        const cb = row.querySelector('input[type="checkbox"]');
+        row.classList.toggle('active', Boolean(cb && cb.checked));
+      });
+    }
+
+    function updateSummary() {
+      applySection1Rules();
+      const selectedBundle = getSelectedBundle();
+      document.getElementById('summaryBundle').textContent = selectedBundle;
+
+      let raceSubtotal = 0;
+      let totalSavings = 0;
+      const selectedRaces = [];
+
+      document.querySelectorAll('.rn-check').forEach(cb => {
+        const qtyInput = document.getElementById(cb.dataset.qty);
+        const qty = isSingleRaceSelected() ? 1 : Math.max(1, parseInt(qtyInput?.value, 10) || 1);
+        const basePrice = parseFloat(cb.dataset.unitPrice);
+        const unitPrice = getUnitPrice(cb);
+        if (!isNaN(unitPrice)) {
+          const lineTotal = getLineTotal(cb, qty);
+          raceSubtotal += lineTotal;
+          const savings = (basePrice * qty) - lineTotal;
+          if (savings > 0) totalSavings += savings;
+          selectedRaces.push(
+            cb.dataset.label + ' (' + qty + (qty === 1 ? ' event, $' : ' events, $') + lineTotal.toFixed(2) +
+            (savings > 0 ? ', saved $' + savings.toFixed(2) : '') + ')'
+          );
+        } else if (cb.checked) {
+          selectedRaces.push(cb.dataset.label + ' (' + qty + (qty === 1 ? ' event, Quote)' : ' events, Quote)'));
+        }
+      });
+
+      document.getElementById('summaryRaces').textContent = selectedRaces.length ? selectedRaces.join(', ') : 'None selected';
+      if (totalSavings > 0) {
+        summarySavingsRow.style.display = 'flex';
+        summarySavings.textContent = '-$' + totalSavings.toFixed(2);
+      } else {
+        summarySavingsRow.style.display = 'none';
+      }
+      document.getElementById('summaryRaceSubtotal').textContent = '$' + raceSubtotal.toFixed(2);
+
+      const activeCurr = document.querySelector('.curr-card.selected');
+      const testSubtotal = activeCurr ? (parseFloat(activeCurr.dataset.price) || 0) : 0;
+      const testLabel = activeCurr ? (activeCurr.querySelector('.tier-title')?.textContent?.trim() + ' ($' + testSubtotal.toFixed(2) + ')') : 'None selected';
+      document.getElementById('summaryTests').textContent = testLabel;
+
+      const subtotal = raceSubtotal + testSubtotal;
+      const deposit = subtotal * 0.5;
+      document.getElementById('summarySubtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('summaryDeposit').textContent = '$' + deposit.toFixed(2);
+      document.getElementById('summaryDDP').textContent = toggleDDP.checked ? 'Yes (DDP Application)' : 'No (à la carte)';
+      syncRowHighlight();
+    }
+
+    bundleCards.forEach(card => {
+      card.addEventListener('click', () => {
+        bundleCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        const radio = card.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+        updateSummary();
+      });
+    });
+
+    currCards.forEach(card => {
+      card.addEventListener('click', () => {
+        currCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        const targetPrice = card.dataset.price;
+        document.querySelectorAll('.ts-dur').forEach(sel => { sel.value = targetPrice; });
+        updateSummary();
+      });
+    });
+
+    rnCustom.addEventListener('change', () => {
+      customRaceWrap.style.display = rnCustom.checked ? 'block' : 'none';
+      updateSummary();
+    });
+
+    toggleDDP.addEventListener('change', () => {
+      ddpFields.classList.toggle('hidden', !toggleDDP.checked);
+      updateSummary();
+    });
+
+    document.querySelectorAll('.rn-check, .ts-goal-check').forEach(el => {
+      el.addEventListener('change', updateSummary);
+    });
+
+    document.querySelectorAll('.rn-qty').forEach(el => {
+      const handler = () => {
+        const cb = document.getElementById(el.dataset.check);
+        if (cb && !cb.disabled && !cb.checked) cb.checked = true;
+        updateSummary();
+      };
+      el.addEventListener('change', handler);
+      el.addEventListener('input', handler);
+    });
+
+    function buildSummaryText() {
+      const name = document.getElementById('driverName').value.trim() || '(Not provided)';
+      const email = document.getElementById('driverEmail').value.trim() || '(Not provided)';
+      const team = document.getElementById('teamName').value.trim();
+      const sim = document.getElementById('simPlatform').value.trim();
+      const bundle = getSelectedBundle();
+
+      let raceSubtotal = 0;
+      let totalSavings = 0;
+      const races = [];
+
+      document.querySelectorAll('.rn-check:checked').forEach(cb => {
+        const qtyInput = document.getElementById(cb.dataset.qty);
+        const qty = isSingleRaceSelected() ? 1 : Math.max(1, parseInt(qtyInput?.value, 10) || 1);
+        const basePrice = parseFloat(cb.dataset.unitPrice);
+        const unitPrice = getUnitPrice(cb);
+        if (!isNaN(unitPrice)) {
+          const lineTotal = getLineTotal(cb, qty);
+          raceSubtotal += lineTotal;
+          const savings = (basePrice * qty) - lineTotal;
+          if (savings > 0) totalSavings += savings;
+          races.push(
+            '- ' + cb.dataset.label + ' x' + qty + (qty === 1 ? ' event' : ' events') +
+            ' ($' + lineTotal.toFixed(2) + (savings > 0 ? '; wholesale discount applied, saved $' + savings.toFixed(2) : '') + ')'
+          );
+        } else {
+          races.push('- ' + cb.dataset.label + ' x' + qty + (qty === 1 ? ' event' : ' events') + ' (Quote)');
+        }
+      });
+
+      const customDetail = document.getElementById('customRaceDetails').value.trim();
+      const activeCurr = document.querySelector('.curr-card.selected');
+      const testSubtotal = activeCurr ? (parseFloat(activeCurr.dataset.price) || 0) : 0;
+      const hours = activeCurr ? activeCurr.dataset.hours : '1';
+      const sessions = [];
+      document.querySelectorAll('.ts-goal-check:checked').forEach(cb => {
+        sessions.push('- ' + cb.value);
+      });
+      if (sessions.length === 0) {
+        sessions.push('- Test Session (' + hours + '-hr) ($' + testSubtotal.toFixed(2) + ')');
+      }
+
+      const subtotal = raceSubtotal + testSubtotal;
+      const lines = [
+        'J&J ESPORTS — STOREFRONT ORDER SUMMARY',
+        '=========================================',
+        'Driver: ' + name,
+        'Email: ' + email
+      ];
+      if (team) lines.push('Team / League: ' + team);
+      if (sim) lines.push('Primary Sim / Discipline: ' + sim);
+      lines.push('');
+      lines.push('SECTION 1 — PROFESSIONAL TOOLS & RACE NIGHT SERVICES');
+      lines.push('Commitment Level: ' + bundle);
+      lines.push(races.length ? races.join('\n') : '- None');
+      if (totalSavings > 0) lines.push('Full Season Wholesale Discount (Full Crew): -$' + totalSavings.toFixed(2));
+      if (rnCustom.checked && customDetail) lines.push('Custom Race-Night Details: ' + customDetail);
+      lines.push('Section 1 Priced Subtotal: $' + raceSubtotal.toFixed(2));
+      lines.push('');
+      lines.push('SECTION 2 — TEST SESSIONS & COACHING CURRICULUM');
+      lines.push(sessions.join('\n'));
+      lines.push('Test Sessions Subtotal: $' + testSubtotal.toFixed(2));
+      lines.push('');
+      lines.push('Combined Priced Subtotal: $' + subtotal.toFixed(2));
+      lines.push('Estimated 50% Upfront Deposit: $' + (subtotal * 0.5).toFixed(2));
+
+      if (toggleDDP.checked) {
+        lines.push('');
+        lines.push('SECTION 3 — DRIVER DEVELOPMENT PROGRAM APPLICATION');
+        lines.push('Why J&J Esports: ' + (document.getElementById('whyJJ').value.trim() || '(Blank)'));
+        lines.push('Experience Level: ' + (document.getElementById('expLevel').value || '(Not selected)'));
+        lines.push('Duration in Sim Racing: ' + (document.getElementById('simDuration').value.trim() || '(Blank)'));
+      }
+
+      const openNarrativeVal = document.getElementById('openNarrative').value.trim();
+      if (openNarrativeVal) {
+        lines.push('');
+        lines.push('DRIVER INTAKE NARRATIVE QUESTIONNAIRE');
+        lines.push(openNarrativeVal);
+      }
+      return lines.join('\n');
+    }
+
+    storefrontForm.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const summaryText = buildSummaryText();
+      orderSummaryField.value = summaryText;
+      orderOutput.textContent = summaryText;
+      orderOutput.style.borderColor = 'var(--accent)';
+      orderOutput.classList.add('visible');
+
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const formData = new FormData(storefrontForm);
+        const response = await fetch(storefrontForm.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          orderOutput.style.borderColor = 'var(--success)';
+          orderOutput.textContent = '✅ Order submitted via email! We will follow up shortly.\n\n' + summaryText;
+        } else {
+          throw new Error(result.message || 'Submission failed.');
+        }
+      } catch (err) {
+        orderOutput.style.borderColor = '#ef4444';
+        orderOutput.textContent = '⚠️ Could not send email (' + err.message + '). Your summary is below—please use "Copy Summary" and email it to us directly.\n\n' + summaryText;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = buildSummaryText();
+      orderOutput.textContent = text;
+      orderOutput.style.borderColor = 'var(--success)';
+      orderOutput.classList.add('visible');
+      try { await navigator.clipboard.writeText(text); } catch {}
+    });
+
+    storefrontForm.addEventListener('reset', () => {
+      setTimeout(() => {
+        bundleCards.forEach((c, i) => c.classList.toggle('selected', i === 0));
+        currCards.forEach((c, i) => c.classList.toggle('selected', i === 0));
+        customRaceWrap.style.display = 'none';
+        ddpFields.classList.add('hidden');
+        orderOutput.classList.remove('visible');
+        updateSummary();
+      }, 0);
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>
