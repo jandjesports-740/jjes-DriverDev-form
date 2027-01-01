@@ -284,7 +284,7 @@
 
         <div class="subsection-label">Modular Coaching Curriculum by Session Duration</div>
         <div class="grid-3" id="curriculumGrid">
-          <div class="curr-card selected" data-hours="1" data-price="10">
+          <div class="curr-card" data-hours="1" data-price="10">
             <span class="curr-badge">Core Focus</span>
             <div class="tier-title">1-Hour Test Session</div>
             <div class="tier-price">$10.00 / session</div>
@@ -592,10 +592,13 @@
 
     currCards.forEach(card => {
       card.addEventListener('click', () => {
+        const wasSelected = card.classList.contains('selected');
         currCards.forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        const targetPrice = card.dataset.price;
-        document.querySelectorAll('.ts-dur').forEach(sel => { sel.value = targetPrice; });
+        if (!wasSelected) {
+          card.classList.add('selected');
+          const targetPrice = card.dataset.price;
+          document.querySelectorAll('.ts-dur').forEach(sel => { sel.value = targetPrice; });
+        }
         updateSummary();
       });
     });
@@ -657,14 +660,16 @@
       const customDetail = document.getElementById('customRaceDetails').value.trim();
       const activeCurr = document.querySelector('.curr-card.selected');
       const testSubtotal = activeCurr ? (parseFloat(activeCurr.dataset.price) || 0) : 0;
-      const hours = activeCurr ? activeCurr.dataset.hours : '1';
+      const hours = activeCurr ? activeCurr.dataset.hours : null;
       const sessions = [];
-      document.querySelectorAll('.ts-goal-check:checked').forEach(cb => {
-        sessions.push('- ' + cb.value);
-      });
-      if (sessions.length === 0) {
-        sessions.push('- Test Session (' + hours + '-hr) ($' + testSubtotal.toFixed(2) + ')');
+      if (activeCurr) {
+        sessions.push('- ' + activeCurr.querySelector('.tier-title')?.textContent?.trim() + ' ($' + testSubtotal.toFixed(2) + ')');
+      } else {
+        sessions.push('- None selected');
       }
+      document.querySelectorAll('.ts-goal-check:checked').forEach(cb => {
+        sessions.push('  Goal: ' + cb.value);
+      });
 
       const subtotal = raceSubtotal + testSubtotal;
       const lines = [
@@ -755,7 +760,7 @@
     storefrontForm.addEventListener('reset', () => {
       setTimeout(() => {
         bundleCards.forEach((c, i) => c.classList.toggle('selected', i === 0));
-        currCards.forEach((c, i) => c.classList.toggle('selected', i === 0));
+        currCards.forEach(c => c.classList.remove('selected'));
         customRaceWrap.style.display = 'none';
         ddpFields.classList.add('hidden');
         orderOutput.classList.remove('visible');
