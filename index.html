@@ -133,9 +133,9 @@
 
         <div class="subsection-label">Commitment Level</div>
         <div class="grid-3" id="bundleGrid">
-          <label class="tier-card selected">
+          <label class="tier-card">
             <div class="tier-title">
-              <input type="radio" name="serviceBundle" value="Single Race" checked /> Single Race
+              <input type="radio" name="serviceBundle" value="Single Race" /> Single Race
             </div>
             <div class="tier-price">Pay-Per-Event (Locked to 1 Race)</div>
             <ul>
@@ -415,7 +415,7 @@
         <p class="subtitle">Standard priced services require a 50% upfront deposit. Full Season Support applies a wholesale discount to Full Crew ($20/race instead of $30/race) with milestone percentage discounts applied directly. Custom Add-Ons are confirmed via email.</p>
 
         <div class="summary-bar">
-          <div class="summary-row"><span>Section 1 &mdash; Commitment Level</span><span id="summaryBundle">Single Race</span></div>
+          <div class="summary-row"><span>Section 1 &mdash; Commitment Level</span><span id="summaryBundle">None selected</span></div>
           <div class="summary-row"><span>Section 1 &mdash; Race Night Services</span><span id="summaryRaces">None selected</span></div>
           <div class="summary-row savings" id="summarySavingsRow" style="display:none;"><span>Section 1 &mdash; Full Season Wholesale Savings</span><span id="summarySavings">-$0.00</span></div>
           <div class="summary-row"><span>Section 1 &mdash; Priced Subtotal</span><span id="summaryRaceSubtotal">$0.00</span></div>
@@ -461,7 +461,7 @@
     }
 
     function getSelectedBundle() {
-      return document.querySelector('input[name="serviceBundle"]:checked')?.value || 'Single Race';
+      return document.querySelector('input[name="serviceBundle"]:checked')?.value || '';
     }
 
     function isSingleRaceSelected() {
@@ -533,7 +533,7 @@
     function updateSummary() {
       applySection1Rules();
       const selectedBundle = getSelectedBundle();
-      document.getElementById('summaryBundle').textContent = selectedBundle;
+      document.getElementById('summaryBundle').textContent = selectedBundle || 'None selected';
 
       let raceSubtotal = 0;
       let totalSavings = 0;
@@ -544,6 +544,7 @@
         const qty = isSingleRaceSelected() ? 1 : Math.max(1, parseInt(qtyInput?.value, 10) || 1);
         const basePrice = parseFloat(cb.dataset.unitPrice);
         const unitPrice = getUnitPrice(cb);
+        if (!cb.checked) return;
         if (!isNaN(unitPrice)) {
           const lineTotal = getLineTotal(cb, qty);
           raceSubtotal += lineTotal;
@@ -553,7 +554,7 @@
             cb.dataset.label + ' (' + qty + (qty === 1 ? ' event, $' : ' events, $') + lineTotal.toFixed(2) +
             (savings > 0 ? ', saved $' + savings.toFixed(2) : '') + ')'
           );
-        } else if (cb.checked) {
+        } else {
           selectedRaces.push(cb.dataset.label + ' (' + qty + (qty === 1 ? ' event, Quote)' : ' events, Quote)'));
         }
       });
@@ -682,7 +683,7 @@
       if (sim) lines.push('Primary Sim / Discipline: ' + sim);
       lines.push('');
       lines.push('SECTION 1 — PROFESSIONAL TOOLS & RACE NIGHT SERVICES');
-      lines.push('Commitment Level: ' + bundle);
+      lines.push('Commitment Level: ' + (bundle || 'None selected'));
       lines.push(races.length ? races.join('\n') : '- None');
       if (totalSavings > 0) lines.push('Full Season Wholesale Discount (Full Crew): -$' + totalSavings.toFixed(2));
       if (rnCustom.checked && customDetail) lines.push('Custom Race-Night Details: ' + customDetail);
@@ -759,7 +760,7 @@
 
     storefrontForm.addEventListener('reset', () => {
       setTimeout(() => {
-        bundleCards.forEach((c, i) => c.classList.toggle('selected', i === 0));
+        bundleCards.forEach(c => { c.classList.remove('selected'); const r = c.querySelector('input[type="radio"]'); if (r) r.checked = false; });
         currCards.forEach(c => c.classList.remove('selected'));
         customRaceWrap.style.display = 'none';
         ddpFields.classList.add('hidden');
